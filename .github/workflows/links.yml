@@ -36,7 +36,7 @@ jobs:
         run: echo "number=$(gh issue list --label links --state open --json number --jq '.[0].number // empty')" >> "$GITHUB_OUTPUT"
       - name: Report broken links
         if: steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@v6.0.0
+        uses: peter-evans/create-issue-from-file@v6.1.0
         with:
           title: Broken external links
           content-filepath: lychee/report.md
